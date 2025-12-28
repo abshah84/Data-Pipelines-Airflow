@@ -24,7 +24,7 @@ default_args = {
 )
 def final_project():
 
-    start_operator = DummyOperator(task_id='Begin_execution')
+    start_operator = DummyOperator(task_id='start_execution')
 
     stage_events_to_redshift = StageToRedshiftOperator(
         task_id='Stage_events',
@@ -90,7 +90,7 @@ def final_project():
         tables=["songplays", "users", "songs", "artists", "time"]
     )
 
-    end_operator = DummyOperator(task_id='End_execution')
+    end_operator = DummyOperator(task_id='end_execution')
 
     # Set task dependencies
     start_operator >> [stage_events_to_redshift, stage_songs_to_redshift]
